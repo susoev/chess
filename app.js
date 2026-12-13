@@ -50,5 +50,32 @@ $('full').onclick=async()=>{fullMode(true);try{if(document.documentElement.reque
 $('exitFull').onclick=async()=>{fullMode(false);try{if(document.fullscreenElement)await document.exitFullscreen()}catch{}};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fullMode(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('board-only'))fullMode(false)});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false});$('install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('install').hidden=true}};
-if('serviceWorker'in navigator){let reload=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reload)location.reload()});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{registration=reg;function offer(){if(reg.waiting){$('update').classList.add('update-ready');$('update').title='Есть обновление';$('update').setAttribute('aria-label','Есть обновление');$('notice').textContent='Новая версия готова. Нажмите иконку обновления.'}}offer();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',offer));const check=()=>reg.update().catch(()=>{});setInterval(check,300000);window.addEventListener('focus',check);window.addEventListener('online',check)}).catch(()=>{$('notice').textContent='Для офлайн-режима нужен HTTPS и готовая сборка.'});$('update').onclick=async()=>{if(!registration)return;try{await registration.update();if(registration.waiting){save();reload=true;registration.waiting.postMessage('ACTIVATE')}else $('notice').textContent='Проверка выполнена; новых готовых обновлений нет.'}catch{$('notice').textContent='Нет соединения для проверки обновлений.'}}}
+// Manual refresh rebuilds only this application's cache, never saved games.
+let refreshing=false;
+const refreshButton=$('update');
+refreshButton.title='Проверить обновления и перезагрузить';
+refreshButton.setAttribute('aria-label',refreshButton.title);
+if('serviceWorker'in navigator){
+navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+registration=reg;
+function offer(){if(reg.waiting){refreshButton.classList.add('update-ready');refreshButton.title='Есть обновление';refreshButton.setAttribute('aria-label',refreshButton.title);$('notice').textContent='Новая версия готова. Нажмите иконку обновления.'}}
+offer();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',offer));
+const check=()=>{if(!refreshing)reg.update().catch(()=>{})};setInterval(check,300000);window.addEventListener('focus',check);window.addEventListener('online',check);
+}).catch(()=>{$('notice').textContent='Для офлайн-режима нужен HTTPS и готовая сборка.'});
+}
+refreshButton.onclick=async()=>{
+if(refreshing)return;refreshing=true;refreshButton.disabled=true;$('notice').textContent='Обновление приложения…';
+try{
+const url=new URL(location.href);url.searchParams.set('_refresh',String(Date.now()));
+// Verify that the server is reachable before deleting the offline cache.
+// Request an uncached resource not intercepted by the existing worker's navigation handler.
+const probe=new URL('./sw.js',location.href);probe.searchParams.set('_refresh',String(Date.now()));
+const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);
+try{const response=await fetch(probe,{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const script=await response.text();if(!script.includes('classic-chess-'))throw Error('Unexpected server response')}finally{clearTimeout(timeout)}
+save();
+if('serviceWorker'in navigator){const reg=registration||await navigator.serviceWorker.getRegistration();if(reg){await reg.unregister();registration=null}}
+if('caches'in window){for(const k of await caches.keys())if(k.startsWith('classic-chess-'))await caches.delete(k)}
+save();location.replace(url.href);
+}catch(err){console.warn('Chess refresh:',err);$('notice').textContent='Не удалось обновить приложение. Проверьте интернет и попробуйте снова.';refreshing=false;refreshButton.disabled=false}
+};
 render();computer();
