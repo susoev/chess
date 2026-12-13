@@ -102,3 +102,15 @@ body.board-only{background:#e8ede6}body.board-only .frame{border:0;border-radius
 .player #status,.board-actions{flex-shrink:0;align-self:center}
 .player{align-items:center}
 @media(max-width:480px){.captures .piece{width:17px;height:21px}.capture-line{gap:3px}.player-controls .board-actions{gap:4px}.player-controls .board-actions button{padding:7px 9px}.player-controls .board-actions .icon-button{width:40px;padding:0}}
+
+/* Compact single-row toolbar, including 320px-wide phones. */
+header{gap:5px;padding:8px 12px;flex-wrap:nowrap}
+header h1{display:flex;align-items:center;gap:5px;flex:0 0 auto;margin:0 auto 0 0;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+header h1 img{display:block;width:26px;height:26px;border-radius:5px;flex:none}
+header .icon-button,header #full{width:36px;height:36px;min-width:0;min-height:0;padding:0;border-radius:7px;flex:0 0 auto}
+header .icon-button svg{width:19px;height:19px;display:block}
+header #new{background:var(--panel);color:var(--ink);border-color:#c9d3c9}
+header #new:hover{background:#edf2eb}
+.player-controls{min-height:42px}
+@media(max-width:420px){header{padding:7px 6px;gap:4px}header h1{font-size:15px;gap:4px}header h1 img{width:24px;height:24px}header .icon-button,header #full{width:35px;height:35px}}
+@media(max-width:340px){header{padding:6px 5px;gap:3px}header h1{font-size:14px;gap:3px}header h1 img{width:23px;height:23px}header .icon-button,header #full{width:32px;height:34px}header .icon-button svg{width:18px;height:18px}}
