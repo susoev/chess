@@ -94,3 +94,11 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 #resultFlash{background:#33483d55}#resultFlash strong{background:#fffef3f5;border-color:#cfb26e;color:#426652;text-shadow:none;font-family:system-ui,sans-serif;box-shadow:0 0 42px #eadb9466}
 body.board-only{background:#e8ede6}body.board-only .frame{border:0;border-radius:0}
 #exitFull{background:#fffefa;color:var(--ink)}
+
+.capture-line{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 auto;font-weight:650}
+.capture-line>span:first-child{flex-shrink:0;white-space:nowrap}
+.captures{display:flex;align-items:center;flex-wrap:wrap;min-width:0;gap:0;line-height:1}
+.captures .piece{width:23px;height:26px;flex:none;filter:drop-shadow(0 1px 1px #293b3430)}
+.player #status,.board-actions{flex-shrink:0;align-self:center}
+.player{align-items:center}
+@media(max-width:480px){.captures .piece{width:17px;height:21px}.capture-line{gap:3px}.player-controls .board-actions{gap:4px}.player-controls .board-actions button{padding:7px 9px}.player-controls .board-actions .icon-button{width:40px;padding:0}}
