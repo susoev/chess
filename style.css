@@ -16,3 +16,5 @@ body.board-only #moveArrow{inset:0;width:100%;height:100%}
 #exitFull{position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:10;opacity:.45;padding:4px 9px;background:#21150f;color:#fff}
 #exitFull:hover,#exitFull:focus{opacity:1}
 @media(prefers-reduced-motion:reduce){#status.thinking::after{animation:none}}
+
+header .icon-button,header #full{width:44px;height:44px;padding:0;display:grid;place-items:center;position:relative;flex-shrink:0}header .icon-button.update-ready{color:#f5d04b;border-color:#f5d04b}header .icon-button.update-ready:after{content:'';position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#f5d04b}header h1{white-space:nowrap}@media(max-width:380px){header{gap:6px}header h1{font-size:19px}}
