@@ -48,3 +48,49 @@ section{max-width:min(100%,calc(100dvh - 180px));width:100%}
 body.board-only #notice{display:none}
 @media(max-width:760px) and (orientation:portrait){section{max-width:100%}main{padding:10px}}
 @media(max-width:360px){.board-actions{gap:4px}.board-actions button{padding:6px 9px}.board-actions .icon-button{width:40px;padding:0}}
+
+/* Modern Light – ivory, stone and restrained sage accents. */
+:root{color-scheme:light;--paper:#f5f5f0;--panel:#fffefa;--ink:#27332f;--muted:#68746b;--line:#d6dcd3;--accent:#6b8b78;--accent-dark:#426652}
+body{background:radial-gradient(ellipse at top,#fffefa 0%,#f1f2ec 80%);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+header{background:#fffefa;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #28382c08}
+h1,h2{font-family:system-ui,-apple-system,sans-serif;letter-spacing:-.035em}
+h1{font-weight:700}
+.frame{background:linear-gradient(145deg,#fafaf4,#d9ded5);border:1px solid #c6cec3;border-radius:9px;box-shadow:0 8px 24px #2b42351c,inset 0 1px 0 #fff}
+#board{border-color:#a9b2a7}
+.square{background:repeating-linear-gradient(125deg,#ffffff08 0 3px,#74847709 4px 5px,transparent 7px 12px),linear-gradient(140deg,#f6f3e7,#e8e6d9);color:#69776a}
+.square.dark{background:repeating-linear-gradient(125deg,#ffffff09 0 3px,#31453b0a 4px 5px,transparent 7px 12px),linear-gradient(140deg,#b4c0b4,#9daea0);color:#f9f9ef}
+.square:hover{filter:none}
+.square.last{box-shadow:inset 0 0 0 100px #e2c86b3d}
+.square.computer-last{box-shadow:inset 0 0 0 100px #e4c64d55,inset 0 0 0 3px #b69c36}
+.square.selected{box-shadow:inset 0 0 0 4px #477f60}
+.square.legal:after{background:#37694d66}
+.square.capture:after{background:none;border-color:#477f60}
+.piece{width:88%;height:88%;filter:drop-shadow(1px 2px 1px #293b3450)}
+button,select{background:#fffefa;color:var(--ink);border:1px solid #c9d3c9;border-radius:9px;box-shadow:0 1px 2px #263e2b0b}
+button:hover{filter:none;background:#edf2eb}
+.square{border:0;border-radius:0;box-shadow:none}
+.square.last{box-shadow:inset 0 0 0 100px #e2c86b3d}
+.square.computer-last{box-shadow:inset 0 0 0 100px #e4c64d55,inset 0 0 0 3px #b69c36}
+.square.selected{box-shadow:inset 0 0 0 4px #477f60}
+.square:hover{background:repeating-linear-gradient(125deg,#ffffff08 0 3px,#74847709 4px 5px,transparent 7px 12px),linear-gradient(140deg,#f6f3e7,#e8e6d9)}
+.square.dark:hover{background:repeating-linear-gradient(125deg,#ffffff09 0 3px,#31453b0a 4px 5px,transparent 7px 12px),linear-gradient(140deg,#b4c0b4,#9daea0)}
+#new,#startGame{background:var(--accent);color:white;border-color:var(--accent-dark);font-weight:650}
+#new:hover,#startGame:hover{background:var(--accent-dark)}
+header .icon-button.update-ready{color:#426652;border-color:#426652}header .icon-button.update-ready:after{background:#426652}
+#status{color:var(--accent-dark)}
+#notice,small,#gameSettings{color:var(--muted)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+#newGame,#historyDialog{box-shadow:0 16px 60px #22372d35}
+#newGame::backdrop,#historyDialog::backdrop,dialog::backdrop{background:#273b315c;backdrop-filter:blur(4px)}
+.setup output{color:var(--accent-dark)}.setup input[type=range]{accent-color:var(--accent-dark)}
+#levelTicks button{color:var(--muted);box-shadow:none}#levelTicks button[aria-pressed=true]{color:var(--accent-dark)}
+.colors span{border-color:var(--line);background:#f7f8f4}
+.colors input:checked+span{background:#e4eee5;border-color:var(--accent)}
+.colors input:focus-visible+span{outline-color:var(--accent-dark)}
+.ivory{color:#fffdf1;text-shadow:0 0 1px #4e5d53,0 1px 2px #4e5d53}.ebony{color:#29332f;text-shadow:0 1px 1px #a8b2a7}
+.mixed{background-image:linear-gradient(90deg,#faf8ec 50%,#29332f 50%);filter:drop-shadow(0 1px 1px #68766b)}
+#moves th,#moves td{border-color:var(--line)}#moves th{background:var(--panel);color:var(--muted)}
+#resultSummary{background:#edf5e9;border-color:#b6c9b1;color:var(--accent-dark)}
+#resultFlash{background:#33483d55}#resultFlash strong{background:#fffef3f5;border-color:#cfb26e;color:#426652;text-shadow:none;font-family:system-ui,sans-serif;box-shadow:0 0 42px #eadb9466}
+body.board-only{background:#e8ede6}body.board-only .frame{border:0;border-radius:0}
+#exitFull{background:#fffefa;color:var(--ink)}
